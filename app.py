@@ -1,12 +1,13 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
 from pathlib import Path
+from config import SECRET_KEY
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "gym_system.db"
 
 app = Flask(__name__)
-app.secret_key = "dev-secret-key"  # for demo only; replace in production
+app.secret_key = SECRET_KEY  # from config.py
 
 
 def get_db():

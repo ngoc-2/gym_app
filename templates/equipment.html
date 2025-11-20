@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equipment</title>
+  </head>
+  <body>
+    <h2>Equipment</h2>
+    <p><a href="/dashboard">Back</a></p>
+
+    <table border="1" cellpadding="6">
+      <tr><th>ID</th><th>Name</th><th>Condition</th><th>LastMaintenance</th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.EquipmentID }}</td>
+        <td>{{ r.EquipmentName }}</td>
+        <td>{{ r.Condition }}</td>
+        <td>{{ r.LastMaintenanceDate }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

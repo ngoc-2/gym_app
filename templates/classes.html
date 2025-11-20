@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classes</title>
+  </head>
+  <body>
+    <h2>Classes</h2>
+    <p><a href="/dashboard">Back</a></p>
+
+    <table border="1" cellpadding="6">
+      <tr><th>ID</th><th>Name</th><th>Trainer</th><th>Schedule</th><th>Room</th></tr>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.ClassID }}</td>
+        <td>{{ r.ClassName }}</td>
+        <td>{{ r.TrainerName }}</td>
+        <td>{{ r.Schedule }}</td>
+        <td>{{ r.Room }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

@@ -1,27 +1,23 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Charts</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  </head>
-  <body>
-    <h2>Membership Type Distribution</h2>
-    <canvas id="myChart" width="400" height="200"></canvas>
+{% extends 'base.html' %}
 
-    <script>
-      const labels = {{ labels|tojson }};
-      const counts = {{ counts|tojson }};
-      new Chart(document.getElementById('myChart'), {
-        type: 'bar',
-        data: {
-          labels: labels,
-          datasets: [{ label: 'Members', data: counts }]
-        }
-      });
-    </script>
+{% block title %}Charts{% endblock %}
 
-    <p><a href="/dashboard">Back</a></p>
-  </body>
-</html>
+{% block content %}
+  <h2>Membership Type Distribution</h2>
+  <canvas id="myChart" width="400" height="200"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const labels = {{ labels|tojson }};
+    const counts = {{ counts|tojson }};
+    new Chart(document.getElementById('myChart'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ label: 'Members', data: counts }]
+      }
+    });
+  </script>
+
+  <p><a href="/dashboard">Back</a></p>
+{% endblock %}

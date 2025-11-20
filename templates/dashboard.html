@@ -1,24 +1,10 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard</title>
-  </head>
-  <body>
-    <h1>Dashboard</h1>
-    <p>Total Members: {{ total_members }}</p>
-    <p>Total Classes: {{ total_classes }}</p>
-    <p>Total Trainers: {{ total_trainers }}</p>
+{% extends 'base.html' %}
 
-    <nav>
-      <a href="/members">Members</a> |
-      <a href="/trainers">Trainers</a> |
-      <a href="/classes">Classes</a> |
-      <a href="/payments">Payments</a> |
-      <a href="/equipment">Equipment</a> |
-      <a href="/charts">Charts</a> |
-      <a href="/logout">Logout</a>
-    </nav>
-  </body>
-</html>
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <h1>Dashboard</h1>
+  <p>Total Members: {{ total_members }}</p>
+  <p>Total Classes: {{ total_classes }}</p>
+  <p>Total Trainers: {{ total_trainers }}</p>
+{% endblock %}

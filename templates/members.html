@@ -1,31 +1,27 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Members</title>
-  </head>
-  <body>
-    <h2>Members</h2>
-    <p><a href="/dashboard">Back</a> | <a href="/add_member">Add Member</a></p>
+{% extends 'base.html' %}
 
-    <table border="1" cellpadding="6">
-      <tr><th>ID</th><th>Name</th><th>DOB</th><th>Phone</th><th>Email</th><th>Type</th><th>Start</th><th>Actions</th></tr>
-      {% for r in rows %}
-      <tr>
-        <td>{{ r.MemberID }}</td>
-        <td>{{ r.Name }}</td>
-        <td>{{ r.DateOfBirth }}</td>
-        <td>{{ r.Phone }}</td>
-        <td>{{ r.Email }}</td>
-        <td>{{ r.MembershipType }}</td>
-        <td>{{ r.StartDate }}</td>
-        <td>
-          <a href="/edit_member/{{ r.MemberID }}">Edit</a> |
-          <a href="/delete_member/{{ r.MemberID }}" onclick="return confirm('Delete?')">Delete</a>
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-  </body>
-</html>
+{% block title %}Members{% endblock %}
+
+{% block content %}
+  <h2>Members</h2>
+  <p><a href="/dashboard">Back</a> | <a href="/add_member">Add Member</a></p>
+
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Name</th><th>DOB</th><th>Phone</th><th>Email</th><th>Type</th><th>Start</th><th>Actions</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.MemberID }}</td>
+      <td>{{ r.Name }}</td>
+      <td>{{ r.DateOfBirth }}</td>
+      <td>{{ r.Phone }}</td>
+      <td>{{ r.Email }}</td>
+      <td>{{ r.MembershipType }}</td>
+      <td>{{ r.StartDate }}</td>
+      <td>
+        <a href="/edit_member/{{ r.MemberID }}">Edit</a> |
+        <a href="/delete_member/{{ r.MemberID }}" onclick="return confirm('Delete?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

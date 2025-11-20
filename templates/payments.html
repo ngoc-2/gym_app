@@ -1,25 +1,21 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Payments</title>
-  </head>
-  <body>
-    <h2>Payments</h2>
-    <p><a href="/dashboard">Back</a></p>
+{% extends 'base.html' %}
 
-    <table border="1" cellpadding="6">
-      <tr><th>ID</th><th>Member</th><th>Amount</th><th>Date</th><th>Method</th></tr>
-      {% for r in rows %}
-      <tr>
-        <td>{{ r.PaymentID }}</td>
-        <td>{{ r.MemberName }}</td>
-        <td>{{ r.Amount }}</td>
-        <td>{{ r.PaymentDate }}</td>
-        <td>{{ r.Method }}</td>
-      </tr>
-      {% endfor %}
-    </table>
-  </body>
-</html>
+{% block title %}Payments{% endblock %}
+
+{% block content %}
+  <h2>Payments</h2>
+  <p><a href="/dashboard">Back</a></p>
+
+  <table border="1" cellpadding="6">
+    <tr><th>ID</th><th>Member</th><th>Amount</th><th>Date</th><th>Method</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.PaymentID }}</td>
+      <td>{{ r.MemberName }}</td>
+      <td>{{ r.Amount }}</td>
+      <td>{{ r.PaymentDate }}</td>
+      <td>{{ r.Method }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
